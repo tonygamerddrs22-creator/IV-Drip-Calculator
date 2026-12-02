@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Clinical IV Drip Calculator</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="container">
+    <h1>IV Drip Rate Calculator</h1>
+    <p class="disclaimer">Educational & Clinical Reference Only. Always double-check high-alert medications per hospital protocol.</p>
+
+    <label>Total Volume (mL)</label>
+    <input type="number" id="volume" placeholder="e.g., 1000">
+
+    <label>Infusion Time (Hours)</label>
+    <input type="number" id="hours" placeholder="e.g., 8">
+
+    <label>Tubing Drop Factor (gtt/mL)</label>
+    <select id="dropFactor">
+      <option value="10">10 gtt/mL (Macrodrip)</option>
+      <option value="15">15 gtt/mL (Macrodrip)</option>
+      <option value="20" selected>20 gtt/mL (Standard)</option>
+      <option value="60">60 gtt/mL (Microdrip)</option>
+    </select>
+
+    <button onclick="calculateDrip()">Calculate Rate</button>
+
+    <div id="resultBox" class="result hidden">
+      <h2 id="gttResult">0 gtt/min</h2>
+      <p id="mlResult">0 mL/hr</p>
+      <p id="warningText" class="warning"></p>
+    </div>
+  </div>
+  <script src="script.js"></script>
+</body>
+</html>
