@@ -1,79 +1,39 @@
 <!DOCTYPE html>
-<html lang="en">
+<html>
 <head>
-  <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Clinical IV Drip Calculator</title>
+  <title>IV Drip Calculator</title>
   <style>
-    body { font-family: Arial, sans-serif; background: #f4f7f9; display: flex; justify-content: center; padding: 20px; }
-    .container { background: white; padding: 25px; border-radius: 10px; max-width: 400px; width: 100%; box-shadow: 0 4px 10px rgba(0,0,0,0.1); }
-    h1 { color: #0f4c81; font-size: 22px; margin-bottom: 5px; }
-    .disclaimer { font-size: 12px; color: #666; background: #fff8e1; padding: 8px; border-left: 4px solid #ffb300; }
-    label { display: block; margin-top: 15px; font-weight: bold; font-size: 14px; }
-    input, select { width: 100%; padding: 10px; margin-top: 5px; font-size: 16px; border: 1px solid #ccc; border-radius: 5px; box-sizing: border-box; }
-    button { width: 100%; padding: 12px; margin-top: 20px; background: #0f4c81; color: white; border: none; border-radius: 5px; font-size: 16px; font-weight: bold; cursor: pointer; }
-    button:hover { background: #09355c; }
-    .result { margin-top: 20px; padding: 15px; background: #e8f4fd; border-radius: 5px; text-align: center; }
-    .hidden { display: none; }
-    .warning { color: #d32f2f; font-weight: bold; font-size: 13px; }
+    body { font-family: Arial, sans-serif; background: #f4f7f9; padding: 20px; }
+    .box { background: white; padding: 20px; border-radius: 10px; max-width: 400px; margin: auto; box-shadow: 0 2px 8px rgba(0,0,0,0.1); }
+    h2 { color: #0f4c81; margin-top: 0; }
+    label { display: block; margin-top: 12px; font-weight: bold; }
+    input, select, button { width: 100%; padding: 10px; margin-top: 5px; font-size: 16px; box-sizing: border-box; }
+    button { background: #0f4c81; color: white; border: none; border-radius: 5px; margin-top: 18px; font-weight: bold; cursor: pointer; }
+    #output { margin-top: 18px; padding: 15px; background: #e8f4fd; border-radius: 5px; font-size: 18px; font-weight: bold; color: #0f4c81; text-align: center; }
   </style>
 </head>
 <body>
-  <div class="container">
-    <h1>IV Drip Rate Calculator</h1>
-    <p class="disclaimer">Educational & Clinical Reference Only. Always double-check high-alert medications per hospital protocol.</p>
+  <div class="box">
+    <h2>IV Drip Rate Calculator</h2>
 
     <label>Total Volume (mL)</label>
-    <input type="number" id="volume" placeholder="e.g., 1000">
+    <input type="number" id="vol" placeholder="e.g. 1000">
 
     <label>Infusion Time (Hours)</label>
-    <input type="number" id="hours" placeholder="e.g., 8">
+    <input type="number" id="hrs" placeholder="e.g. 8">
 
-    <label>Tubing Drop Factor (gtt/mL)</label>
-    <select id="dropFactor">
-      <option value="10">10 gtt/mL (Macrodrip)</option>
-      <option value="15">15 gtt/mL (Macrodrip)</option>
-      <option value="20" selected>20 gtt/mL (Standard)</option>
-      <option value="60">60 gtt/mL (Microdrip)</option>
+    <label>Drop Factor (gtt/mL)</label>
+    <select id="drop">
+      <option value="10">10 gtt/mL</option>
+      <option value="15">15 gtt/mL</option>
+      <option value="20" selected>20 gtt/mL</option>
+      <option value="60">60 gtt/mL</option>
     </select>
 
-    <button type="button" onclick="calculateDrip()">Calculate Rate</button>
+    <button type="button" onclick="var v=document.getElementById('vol').value; var h=document.getElementById('hrs').value; var d=document.getElementById('drop').value; if(v>0 && h>0){ document.getElementById('output').innerHTML = Math.round((v*d)/(h*60)) + ' gtt/min <br> Pump: ' + (v/h).toFixed(1) + ' mL/hr'; } else { document.getElementById('output').innerHTML = 'Please enter valid numbers'; }">Calculate Rate</button>
 
-    <div id="resultBox" class="result hidden">
-      <h2 id="gttResult">0 gtt/min</h2>
-      <p id="mlResult">0 mL/hr</p>
-      <p id="warningText" class="warning"></p>
-    </div>
+    <div id="output">Result will appear here</div>
   </div>
-
-  <script>
-    function calculateDrip() {
-      const volume = parseFloat(document.getElementById('volume').value);
-      const hours = parseFloat(document.getElementById('hours').value);
-      const dropFactor = parseFloat(document.getElementById('dropFactor').value);
-      const resultBox = document.getElementById('resultBox');
-      const warningText = document.getElementById('warningText');
-
-      if (!volume || !hours || volume <= 0 || hours <= 0) {
-        alert("Please enter valid positive numbers for volume and time.");
-        return;
-      }
-
-      const minutes = hours * 60;
-      const gttPerMin = Math.round((volume * dropFactor) / minutes);
-      const mlPerHr = (volume / hours).toFixed(1);
-
-      document.getElementById('gttResult').innerText = gttPerMin + " gtt/min";
-      document.getElementById('mlResult').innerText = "Pump Rate: " + mlPerHr + " mL/hr";
-
-      if (mlPerHr > 250) {
-        warningText.innerText = "⚠️ High infusion rate (>250 mL/hr). Verify fluid overload risk & order.";
-      } else {
-        warningText.innerText = "";
-      }
-
-      resultBox.classList.remove('hidden');
-    }
-  </script>
 </body>
 </html>
